@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隱私權政策 — CS 人員狀態查看（Chrome 擴充功能）</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px 72px;
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: #1f2328; background: #fff;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 1.7rem; line-height: 1.35; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 2.2em 0 .6em; padding-bottom: 6px;
+       border-bottom: 1px solid #e5e7eb; }
+  .updated { color: #6b7280; font-size: .9rem; margin: 0 0 28px; }
+  table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: .94rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px;
+           border: 1px solid #e5e7eb; }
+  th { background: #f9fafb; font-weight: 600; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px;
+         font-size: .88em; word-break: break-all; }
+  ul { padding-left: 1.4em; }
+  li { margin: .3em 0; }
+  .note { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px;
+          padding: 14px 18px; margin: 1.6em 0; }
+  strong { font-weight: 600; }
+  footer { max-width: 760px; margin: 48px auto 0; padding-top: 16px;
+           border-top: 1px solid #e5e7eb; color: #6b7280; font-size: .86rem; }
+  .overflow { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>隱私權政策<br>CS 人員狀態查看（Chrome 擴充功能）</h1>
+<p class="updated">最後更新：2026-08-12</p>
+
+<h2>這是什麼</h2>
+<p>
+本擴充功能是 KKday 內部工具，供客服主管在公司自有的 CS VOIP Console
+（<code>https://cti.eip.kkday.net</code>）人員設定頁面上，檢視客服人員的值機狀態。
+本擴充功能不對外提供，也不會在該頁面以外的任何網站運作。
+</p>
+
+<h2>我們處理哪些資料</h2>
+<p>僅在使用者開啟上述頁面時，從<strong>公司自有系統</strong>讀取下列資料：</p>
+<div class="overflow">
+<table>
+  <thead><tr><th>資料</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td>客服人員的公司電子郵件位址</td><td>作為識別鍵，將狀態資料對應到表格中的人員</td></tr>
+    <tr><td>狀態別（上線／忙碌／下線）與其變動時間</td><td>計算「目前狀態已持續多久」、「今日狀態變動的起訖時間」</td></tr>
+    <tr><td>所屬服務線／團隊名稱</td><td>依團隊篩選與分組統計</td></tr>
+    <tr><td>通話指派狀態（是否正在通話／結案中）</td><td>區分「忙碌」是通話中、結案中，或查無通話</td></tr>
+    <tr><td>使用者自己的介面偏好（篩選條件、排序、判斷門檻）</td><td>下次開啟頁面時沿用</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>我們不處理哪些資料</h2>
+<p>明確<strong>不會</strong>讀取、記錄或傳送：</p>
+<ul>
+  <li>通話內容、通話錄音、語音訊息</li>
+  <li>旅客／客戶的任何資料</li>
+  <li>工單內容、對話紀錄、電子郵件或即時訊息</li>
+  <li>密碼、存取權杖或任何憑證</li>
+  <li>瀏覽記錄、其他網站的活動、位置資訊、財務或健康資訊</li>
+</ul>
+<p>
+本擴充功能在讀取人員屬性時採<strong>白名單</strong>方式，僅取用上表所列欄位，
+其餘欄位一律丟棄，不會留存。
+</p>
+
+<h2>資料儲存在哪裡</h2>
+<div class="note">
+  <strong>全部僅儲存於使用者本機的瀏覽器中</strong>
+  （擴充功能的 IndexedDB 與 localStorage）。
+</div>
+<ul>
+  <li><strong>不會</strong>傳送到任何伺服器，包含開發者本人的伺服器</li>
+  <li><strong>不會</strong>與任何第三方分享、販售或移轉</li>
+  <li><strong>不會</strong>用於廣告、信用評等或貸款相關判斷</li>
+  <li>觀測紀錄<strong>保留 90 天後自動刪除</strong>；使用者亦可隨時自行清除瀏覽器資料以立即刪除</li>
+  <li>使用者可在擴充功能的設定中將本機紀錄匯出為 CSV。該檔案含人員資料，匯出後的保管責任由使用者承擔</li>
+</ul>
+
+<h2>權限用途</h2>
+<div class="overflow">
+<table>
+  <thead><tr><th>權限</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>https://cti.eip.kkday.net/*</code><br>（主機存取權）</td>
+      <td>唯一運作的網域。讀取該頁面的人員表格，並呼叫該系統自身的 API 取得人員狀態</td>
+    </tr>
+    <tr>
+      <td><code>unlimitedStorage</code></td>
+      <td>使本機的 90 天觀測紀錄（約 50–70MB）不會在裝置儲存空間不足時被瀏覽器自動回收</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>
+本擴充功能<strong>不使用遠端程式碼</strong>：所有 JavaScript 皆包含於擴充功能套件內，
+不從外部載入腳本，也不使用 <code>eval()</code>。
+</p>
+
+<h2>定位聲明</h2>
+<p>
+本工具為<strong>管理參考用途</strong>，用於掌握現場值機狀況與發現異常。
+其數值受觀測涵蓋範圍限制，且所讀取的狀態由電話系統定義，並非工作量的量測。
+<strong>不作為考勤或績效考核依據。</strong>
+</p>
+
+<h2>聯絡方式</h2>
+<p>
+本擴充功能僅供 KKday 內部人員安裝使用。如對其資料處理方式有任何疑問，
+請透過 KKday 內部管道聯絡本擴充功能的維護者（客服系統相關單位）。
+</p>
+
+</main>
+<footer>
+  本頁為 Chrome Web Store 上架所需之隱私權政策揭露頁，內容僅描述上述擴充功能的資料處理方式。
+</footer>
+</body>
+</html>
